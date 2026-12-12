@@ -1,8 +1,8 @@
-# Yerni — Digital Product Studio
+# Yantran — Digital Product Studio
 
-This is the official website for **Yerni**, a digital product studio building websites, mobile apps, backend systems, e-commerce platforms, and AI-powered products.
+This is the official website for **Yantran**, a digital product studio building websites, mobile apps, backend systems, e-commerce platforms, and AI-powered products.
 
-**Domain:** https://yerni.online
+**Domain:** https://yantran.online
 **Tagline:** BUILD. LEARN. RISE.
 
 ## Getting Started

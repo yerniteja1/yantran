@@ -1,4 +1,4 @@
-export const MOTION_EVENT = "yerni:motion";
+export const MOTION_EVENT = "yantran:motion";
 
 /** False when the visitor asked for reduced motion or pressed pause. */
 export function motionAllowed() {

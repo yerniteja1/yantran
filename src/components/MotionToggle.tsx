@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Icon from "@/components/Icon";
 import { MOTION_EVENT } from "@/lib/motion";
 
-const KEY = "yerni-motion";
+const KEY = "yantran-motion";
 
 export default function MotionToggle() {
   const [on, setOn] = useState(true);

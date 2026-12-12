@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import YMark from "@/components/YMark";
+import Image from "next/image";
 import { motionAllowed } from "@/lib/motion";
 
 const DEPTH = 7; // stacked copies that give the mark its thickness
 
-/** The Y as a 3D object: assembles on load, then turns toward the pointer. */
+/** The logo as a 3D object: assembles on load, then turns toward the pointer. */
 export default function HeroMark() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -26,7 +26,7 @@ export default function HeroMark() {
   }, []);
 
   return (
-    <div ref={ref} className="hero-mark relative h-32 w-32 md:h-44 md:w-44" role="img" aria-label="Yerni logo">
+    <div ref={ref} className="hero-mark relative h-32 w-32 md:h-44 md:w-44" role="img" aria-label="Yantran logo">
       <div className="hero-mark-tilt absolute inset-0">
         <div className="hero-mark-sway absolute inset-0">
           {Array.from({ length: DEPTH }, (_, i) => {
@@ -40,7 +40,7 @@ export default function HeroMark() {
                   filter: back ? `brightness(${0.78 - back * 0.03})` : undefined,
                 }}
               >
-                <YMark className="h-full w-full overflow-visible" />
+                <Image src="/android-chrome-512x512.png" alt="" fill priority sizes="(min-width: 768px) 176px, 128px" className="object-contain" />
               </div>
             );
           })}

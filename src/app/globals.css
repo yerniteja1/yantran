@@ -195,7 +195,7 @@ textarea:focus-visible {
   background: linear-gradient(90deg, #1f6fd8, #2bb3a9, #f7931a);
 }
 
-/* ---- hero: the Y assembles, then floats in 3D ---- */
+/* ---- hero: the logo drops in, then floats in 3D ---- */
 .hero-mark {
   perspective: 700px;
 }
@@ -220,46 +220,13 @@ textarea:focus-visible {
     transform: translateY(-4px) rotateY(-16deg);
   }
 }
-.hero-mark :is(.y-blue, .y-teal, .y-stem, .y-dot) {
-  animation: 1s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+.hero-mark img {
+  animation: dropIn 1s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
 }
-.hero-mark .y-blue {
-  animation-name: fromLeft;
-}
-.hero-mark .y-teal {
-  animation-name: fromRight;
-  animation-delay: 0.12s;
-}
-.hero-mark .y-stem {
-  animation-name: fromBelow;
-  animation-delay: 0.24s;
-}
-.hero-mark .y-dot {
-  animation-name: fromAbove;
-  animation-delay: 0.45s;
-}
-@keyframes fromLeft {
+@keyframes dropIn {
   from {
     opacity: 0;
-    transform: translate(-90px, -30px);
-  }
-}
-@keyframes fromRight {
-  from {
-    opacity: 0;
-    transform: translate(90px, -30px);
-  }
-}
-@keyframes fromBelow {
-  from {
-    opacity: 0;
-    transform: translateY(80px);
-  }
-}
-@keyframes fromAbove {
-  from {
-    opacity: 0;
-    transform: translateY(-90px);
+    transform: translateY(-60px) scale(0.85);
   }
 }
 
@@ -322,7 +289,7 @@ textarea:focus-visible {
     display: none;
   }
   .hero-mark-sway,
-  .hero-mark :is(.y-blue, .y-teal, .y-stem, .y-dot),
+  .hero-mark img,
   .word-in {
     animation: none;
   }

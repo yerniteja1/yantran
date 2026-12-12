@@ -5,7 +5,6 @@ import InquiryForm, { CopyEmailButton } from "@/components/InquiryForm";
 import HeroMark from "@/components/HeroMark";
 import MotionToggle from "@/components/MotionToggle";
 import Tilt from "@/components/Tilt";
-import YMark from "@/components/YMark";
 import SiteHeader from "@/components/SiteHeader";
 import WorksRow from "@/components/WorksRow";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
@@ -119,7 +118,7 @@ const VALUES = [
   { icon: "users", color: "text-amber-700", title: "Direct Collaboration", desc: "Clients work directly with the people building the product." },
   { icon: "languages", color: "text-emerald-800", title: "Clear Communication", desc: "Technical decisions, trade-offs, scope, and progress are explained clearly." },
   { icon: "calendar", color: "text-stone-800", title: "Transparent Milestones", desc: "Every project has visible milestones, priorities, and delivery expectations." },
-  { icon: "heart", color: "text-amber-700", title: "Long-Term Support", desc: "Yerni can continue maintaining, improving, and evolving the product after launch." },
+  { icon: "heart", color: "text-amber-700", title: "Long-Term Support", desc: "Yantran can continue maintaining, improving, and evolving the product after launch." },
   { icon: "shield-check", color: "text-emerald-800", title: "Production-Minded Engineering", desc: "Built with performance, maintainability, security, testing, and future change in mind." },
 ] as const;
 
@@ -155,7 +154,7 @@ export default function Home() {
                 className="hero-in mb-4 inline-flex items-center gap-3 rounded-full border border-stone-200 bg-white px-4 py-1.5 text-[12px] font-semibold uppercase tracking-wider text-stone-800 shadow-sm"
               >
                 <span className="h-2 w-2 animate-pulse rounded-full bg-amber-600" />
-                <span>Yerni — Digital Product Studio</span>
+                <span>Yantran — Digital Product Studio</span>
               </div>
               <h1
                 className="font-display mx-auto mb-4 max-w-4xl text-[36px] font-bold leading-[44px] tracking-tight md:text-[56px] md:leading-[64px]"
@@ -168,7 +167,7 @@ export default function Home() {
                 style={{ animationDelay: "0.28s" }}
                 className="hero-in mx-auto mb-8 max-w-2xl text-[18px] leading-7 text-[#45506A]"
               >
-                Yerni is a digital product studio building websites, mobile apps, backend systems, e-commerce platforms, and AI-powered products.
+                Yantran is a digital product studio building websites, mobile apps, backend systems, e-commerce platforms, and AI-powered products.
               </p>
               <div
                 style={{ animationDelay: "0.36s" }}
@@ -225,7 +224,7 @@ export default function Home() {
                 </h2>
               </div>
               <p className="max-w-md text-[15px] text-[#45506A]">
-                Yerni designs, builds, launches, and maintains digital products — from first prototype to long-term infrastructure.
+                Yantran designs, builds, launches, and maintains digital products — from first prototype to long-term infrastructure.
               </p>
             </Reveal>
             <Stagger className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -357,9 +356,9 @@ export default function Home() {
             <Reveal>
             <div className="relative overflow-hidden rounded-3xl border border-stone-200/90 bg-[#F5F2EC] p-8 md:p-16">
               <div className="mb-12 max-w-2xl">
-                <span className="text-[12px] font-semibold uppercase tracking-widest text-amber-700">Why Yerni</span>
+                <span className="text-[12px] font-semibold uppercase tracking-widest text-amber-700">Why Yantran</span>
                 <h2 className="font-display mt-1 text-[28px] font-semibold leading-9 text-[#0F1B33] md:text-[36px] md:leading-[44px]">A product partner, not just a vendor.</h2>
-                <p className="mt-2 text-[15px] text-[#45506A]">Why founders and product teams trust Yerni: clear communication, visible milestones, and production-minded engineering — from first commit to long-term maintenance.</p>
+                <p className="mt-2 text-[15px] text-[#45506A]">Why founders and product teams trust Yantran: clear communication, visible milestones, and production-minded engineering — from first commit to long-term maintenance.</p>
               </div>
               <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                 {VALUES.map((v) => (
@@ -389,17 +388,17 @@ export default function Home() {
               <div className="flex flex-col items-center gap-8 rounded-3xl border border-stone-200/90 bg-white p-8 text-center shadow-[0_8px_32px_rgba(15,27,51,0.05)] md:flex-row md:p-12 md:text-left">
                 <Tilt className="shrink-0" max={18}>
                   <div className="rounded-2xl bg-[#F5F2EC] p-4">
-                    <Image src="/images/founder-mark.png" alt="Yerni Teja's founder mark" width={160} height={160} className="h-32 w-32 md:h-40 md:w-40" />
+                    <Image src="/android-chrome-512x512.png" alt="Yantran logo" width={160} height={160} className="h-32 w-32 md:h-40 md:w-40" />
                   </div>
                 </Tilt>
                 <div>
                   <span className="text-[12px] font-semibold uppercase tracking-widest text-amber-700">About</span>
-                  <h2 className="font-display mt-1 text-[28px] font-semibold leading-9 text-[#0F1B33]">Founded by Yerni Teja</h2>
+                  <h2 className="font-display mt-1 text-[28px] font-semibold leading-9 text-[#0F1B33]">Founded by Yerni Teja and Naveen</h2>
                   <p className="mt-3 text-[15px] leading-7 text-[#45506A]">
-                    The studio is named for Yerni Mamba of Visakhapatnam. You work directly with the person building your product, from the first conversation to long after launch.
+                    You work directly with the two of us building your product, from the first conversation to long after launch.
                   </p>
                   <a href={PORTFOLIO_URL} className="group mt-4 inline-flex items-center gap-2 text-[14px] font-semibold text-amber-700">
-                    <span>See the founder&rsquo;s portfolio</span>
+                    <span>See Yerni Teja&rsquo;s portfolio</span>
                     <Icon name="arrow-up-right" className="text-[18px] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
                 </div>
@@ -447,9 +446,9 @@ export default function Home() {
       <footer className="relative z-10 mt-auto w-full border-t border-stone-200/90 bg-[#F5F2EC] py-12">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-5 text-center md:flex-row md:px-14 md:text-left">
           <div className="flex items-center gap-3">
-              <YMark className="h-16 w-16 shrink-0" />
+              <Image src="/android-chrome-192x192.png" alt="" width={64} height={64} className="h-16 w-16 shrink-0" />
             <div className="flex flex-col gap-1">
-              <span className="font-display text-[20px] font-bold uppercase tracking-wider text-[#0F1B33]">Yerni</span>
+              <span className="font-display text-[20px] font-bold uppercase tracking-wider text-[#0F1B33]">Yantran</span>
               <span className="text-[11px] font-semibold uppercase tracking-widest text-stone-500">Digital Product Studio</span>
               <p className="max-w-sm text-[13px] text-[#45506A]">Building and evolving websites, mobile apps, backend systems, and AI-powered digital products.</p>
               <p className="text-[12px] font-semibold uppercase tracking-widest text-stone-600">BUILD. LEARN. RISE.</p>
@@ -471,7 +470,7 @@ export default function Home() {
             <a href="#process" className="text-[12px] font-semibold text-[#45506A] transition-colors duration-200 hover:text-[#0F1B33]">Process</a>
             <a href="#contact" className="text-[12px] font-semibold text-[#45506A] transition-colors duration-200 hover:text-[#0F1B33]">Contact</a>
           </div>
-          <div className="text-[13px] text-stone-600">© 2026 Yerni</div>
+          <div className="text-[13px] text-stone-600">© 2026 Yantran</div>
         </div>
       </footer>
     </div>
