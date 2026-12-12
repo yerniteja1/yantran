@@ -88,7 +88,7 @@ export default function Home() {
             </Reveal>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {FEATURES.map((f, i) => (
-                <Reveal key={f.title} delay={i * 0.08}>
+                <Reveal key={f.title} delay={i * 0.08} className="sd-deal">
                   <div className="h-full rounded-2xl border border-stone-200/80 bg-[#FBF9F6] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#0564bd]/40 hover:shadow-lg">
                     <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#12cdf7] to-[#0564bd] text-white shadow-md">
                       <Icon name={f.icon as IconName} className="text-[24px]" />
@@ -111,7 +111,7 @@ export default function Home() {
           </Reveal>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {PACKAGES.map((p, i) => (
-              <Reveal key={p.name} delay={i * 0.08}>
+              <Reveal key={p.name} delay={i * 0.08} className={p.featured ? "sd-forward" : "sd-deal"}>
                 <div
                   className={`relative flex h-full flex-col rounded-3xl p-8 ${
                     p.featured
@@ -174,11 +174,11 @@ export default function Home() {
               <h2 className={h2}>From a WhatsApp message to a live website.</h2>
             </Reveal>
             <div className="relative grid grid-cols-1 gap-6 md:grid-cols-3">
-              <Reveal variant="line" className="process-line absolute left-0 right-0 top-[27px] hidden h-0.5 md:block" />
+              <Reveal variant="line" className="sd-line process-line absolute left-0 right-0 top-[27px] hidden h-0.5 md:block" />
               {STEPS.map((s, i) => (
                 <Reveal key={s.title} delay={i * 0.15}>
                   <div className="relative">
-                    <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#12cdf7] to-[#0564bd] font-display text-[22px] font-bold shadow-[0_0_0_6px_#0B1426]">
+                    <span className="sd-pop relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#12cdf7] to-[#0564bd] font-display text-[22px] font-bold shadow-[0_0_0_6px_#0B1426]">
                       {i + 1}
                     </span>
                     <p className="mt-5 text-[12px] font-semibold uppercase tracking-widest text-[#12cdf7]">{s.day}</p>

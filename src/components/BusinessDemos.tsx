@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Icon from "@/components/Icon";
+import Tilt from "@/components/Tilt";
 import { Reveal } from "@/components/Reveal";
 import { WhatsAppIcon } from "@/components/WhatsApp";
 import { CATEGORIES, DEMOS, type CategoryKey } from "@/lib/content";
@@ -45,9 +46,10 @@ export default function BusinessDemos() {
 
       <div className="flex flex-wrap justify-center gap-6">
         {shown.map((d) => (
+          <div key={`${cat}-${d.name}`} className="sd-deal w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
+          <Tilt className="h-full" max={6}>
           <article
-            key={d.name}
-            className="demo-card group flex w-full flex-col sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-[0_6px_24px_rgba(15,27,51,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_44px_rgba(15,27,51,0.12)]"
+            className="demo-card group flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-[0_6px_24px_rgba(15,27,51,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_44px_rgba(15,27,51,0.12)]"
           >
             <a href={d.href} target="_blank" rel="noopener noreferrer" className="block bg-[#0F1B33] p-2 pb-0" tabIndex={-1} aria-hidden>
               <div className="flex gap-1.5 px-1.5 pb-2">
@@ -92,6 +94,8 @@ export default function BusinessDemos() {
               </div>
             </div>
           </article>
+          </Tilt>
+          </div>
         ))}
       </div>
       <p className="mt-8 text-center text-[13px] text-stone-500">
