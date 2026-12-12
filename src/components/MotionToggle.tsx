@@ -31,10 +31,11 @@ export default function MotionToggle() {
         apply(!on);
       }}
       aria-pressed={!on}
-      className="motion-toggle fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-full border border-stone-300/80 bg-white/90 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-stone-700 shadow-[0_8px_24px_rgba(15,27,51,0.08)] backdrop-blur-md transition-colors hover:border-amber-400"
+      title={on ? "Pause motion" : "Play motion"}
+      className="motion-toggle fixed bottom-5 left-5 z-40 flex h-10 items-center gap-2 rounded-full border border-stone-300/80 bg-white/90 px-3 text-[11px] font-semibold uppercase tracking-wider text-stone-700 shadow-[0_8px_24px_rgba(15,27,51,0.08)] backdrop-blur-md transition-colors hover:border-[#0564bd]"
     >
-      <span className={`h-2 w-2 rounded-full ${on ? "bg-emerald-600" : "bg-stone-400"}`} />
-      <span>{on ? "Pause motion" : "Play motion"}</span>
+      <span className={`h-2 w-2 rounded-full ${on ? "bg-[#12cdf7]" : "bg-stone-400"}`} />
+      <span className="sr-only">{on ? "Pause motion" : "Play motion"}</span>
       <Icon name="leaf" className="text-[15px]" />
     </button>
   );

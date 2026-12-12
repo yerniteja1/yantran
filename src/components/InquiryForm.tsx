@@ -2,17 +2,12 @@
 
 import { useState } from "react";
 import Icon from "@/components/Icon";
+import { CATEGORIES } from "@/lib/content";
 import { CONTACT_EMAIL } from "@/lib/site";
 
 const PROJECT_TYPES = [
-  "New product",
-  "Web application",
-  "Mobile app",
-  "Backend system",
-  "E-commerce",
-  "AI integration",
-  "Maintenance / improvements",
-  "Something else",
+  ...CATEGORIES.map((c) => c.label),
+  "Other business",
 ];
 
 const inputCls =
@@ -50,7 +45,7 @@ export default function InquiryForm() {
   const [sent, setSent] = useState<null | "direct" | "email-app">(null);
 
   const openEmailApp = () => {
-    const subject = encodeURIComponent(`Project inquiry from ${name.trim()} — ${type}`);
+    const subject = encodeURIComponent(`Website enquiry from ${name.trim()} — ${type}`);
     const body = encodeURIComponent(
       `Name: ${name.trim()}\nEmail: ${email.trim()}\nProject type: ${type}\n\n${message.trim()}`
     );
@@ -79,7 +74,7 @@ export default function InquiryForm() {
           email: email.trim(),
           "project type": type,
           message: message.trim(),
-          _subject: `Project inquiry from ${name.trim()} — ${type}`,
+          _subject: `Website enquiry from ${name.trim()} — ${type}`,
           _template: "table",
         }),
       });
@@ -132,7 +127,7 @@ export default function InquiryForm() {
     <form
       onSubmit={submit}
       noValidate
-      className="mb-6 grid w-full max-w-2xl grid-cols-1 gap-4 rounded-2xl border border-stone-200/90 bg-[#F5F2EC]/60 p-6 text-left sm:grid-cols-2 md:p-8"
+      className="grid w-full grid-cols-1 gap-4 p-2 text-left sm:grid-cols-2"
     >
       <div>
         <label htmlFor="inq-name" className={labelCls}>
@@ -142,7 +137,7 @@ export default function InquiryForm() {
           id="inq-name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Ava Rao"
+          placeholder="Your name"
           autoComplete="name"
           className={inputCls}
         />
@@ -157,7 +152,7 @@ export default function InquiryForm() {
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="ava@company.com"
+          placeholder="you@example.com"
           autoComplete="email"
           className={inputCls}
         />
@@ -165,7 +160,7 @@ export default function InquiryForm() {
       </div>
       <div className="sm:col-span-2">
         <label htmlFor="inq-type" className={labelCls}>
-          Project type
+          Business type
         </label>
         <select id="inq-type" value={type} onChange={(e) => setType(e.target.value)} className={inputCls}>
           {PROJECT_TYPES.map((t) => (
@@ -175,13 +170,13 @@ export default function InquiryForm() {
       </div>
       <div className="sm:col-span-2">
         <label htmlFor="inq-message" className={labelCls}>
-          About your project
+          About your business
         </label>
         <textarea
           id="inq-message"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="What are you building, and what does success look like?"
+          placeholder="Business name, area, and what you want on the website"
           rows={4}
           className={`${inputCls} resize-y`}
         />

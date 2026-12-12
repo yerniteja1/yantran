@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { NAV } from "@/lib/site";
+import { NAV, whatsappLink } from "@/lib/site";
 import Icon from "@/components/Icon";
+import { WhatsAppIcon } from "@/components/WhatsApp";
 import Image from "next/image";
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("#services");
+  const [active, setActive] = useState("");
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -45,7 +46,7 @@ export default function SiteHeader() {
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label="Back to top"
-        className={`fixed bottom-6 left-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-stone-200 bg-white text-[#0F1B33] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-lg ${
+        className={`fixed bottom-24 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-stone-200 bg-white text-[#0F1B33] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0564bd] hover:shadow-lg ${
           showTop ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
         }`}
       >
@@ -64,7 +65,7 @@ export default function SiteHeader() {
             <Image src="/logo.svg" alt="" width={44} height={44} priority className="h-11 w-11 transition-transform duration-500 group-hover:scale-110" />
             <span className="flex flex-col leading-none">
               <span className="font-display text-[22px] font-bold tracking-tight text-[#0F1B33]">Yantran</span>
-              <span className="mt-1 hidden text-[9px] font-semibold uppercase tracking-[0.18em] text-stone-500 sm:block">Build · Learn · Rise</span>
+              <span className="mt-1 hidden text-[9px] font-semibold uppercase tracking-[0.18em] text-stone-500 sm:block">Websites · Vizag</span>
             </span>
           </a>
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
@@ -84,9 +85,9 @@ export default function SiteHeader() {
             ))}
           </nav>
           <div className="flex items-center gap-3">
-            <a href="#contact" className="hidden items-center gap-2 rounded-full bg-[#0F1B33] px-6 py-2.5 text-[14px] font-semibold text-white shadow-[0_4px_16px_rgba(15,27,51,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-stone-800 hover:shadow-[0_6px_24px_rgba(15,27,51,0.2)] sm:inline-flex">
-              <span>Start a Project</span>
-              <Icon name="arrow-right" className="text-[18px]" />
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-2 rounded-full bg-[#1FAF54] px-5 py-2.5 text-[14px] font-semibold text-white shadow-[0_4px_16px_rgba(31,175,84,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#189748] sm:inline-flex">
+              <WhatsAppIcon className="text-[18px]" />
+              <span>WhatsApp us</span>
             </a>
             <button
               onClick={() => setMenuOpen((o) => !o)}
@@ -124,12 +125,14 @@ export default function SiteHeader() {
               </a>
             ))}
             <a
-              href="#contact"
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="mt-4 flex items-center justify-center gap-2 rounded-full bg-[#0F1B33] px-6 py-3 text-[14px] font-semibold text-white sm:hidden"
+              className="mt-4 flex items-center justify-center gap-2 rounded-full bg-[#1FAF54] px-6 py-3 text-[14px] font-semibold text-white sm:hidden"
             >
-              <span>Start a Project</span>
-              <Icon name="arrow-right" className="text-[18px]" />
+              <WhatsAppIcon className="text-[18px]" />
+              <span>WhatsApp us</span>
             </a>
           </nav>
           </div>

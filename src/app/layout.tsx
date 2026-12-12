@@ -3,6 +3,7 @@ import { Syne, Space_Grotesk } from "next/font/google";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
+  SITE_CITY,
   SITE_DESCRIPTION,
   SITE_DESCRIPTOR,
   SITE_NAME,
@@ -32,22 +33,20 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — ${SITE_DESCRIPTOR} | Web, Mobile, Backend, AI & E-commerce`,
-    template: `%s | ${SITE_NAME} ${SITE_DESCRIPTOR}`,
+    default: `${SITE_NAME} — Websites for Local Businesses in ${SITE_CITY}`,
+    template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
   keywords: [
     "Yantran",
-    "digital product studio",
-    "web development",
-    "mobile app development",
-    "backend engineering",
-    "AI automation",
-    "AI integration",
-    "e-commerce development",
-    "product maintenance",
-    "design systems",
-    "MVP development",
+    "website design Visakhapatnam",
+    "web developer Vizag",
+    "website for restaurant",
+    "school website",
+    "clinic website",
+    "small business website India",
+    "WhatsApp booking website",
+    "Gajuwaka",
   ],
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
@@ -85,34 +84,30 @@ export const metadata: Metadata = {
   },
 };
 
-// Structured data: helps search engines show rich results (logo, contact).
-// Yantran is positioned as a software / product-development brand —
-// distinct from the unrelated architectural-visualization "Yantram Studio".
+// Structured data: helps search engines show rich results (logo, contact, area).
 const ORG_JSON_LD = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: `${SITE_NAME} — ${SITE_DESCRIPTOR}`,
-  alternateName: SITE_NAME,
+  "@type": "ProfessionalService",
+  name: SITE_NAME,
   url: SITE_URL,
   slogan: SITE_TAGLINE,
   description: SITE_DESCRIPTION,
   logo: `${SITE_URL}/android-chrome-512x512.png`,
+  image: `${SITE_URL}/android-chrome-512x512.png`,
   email: CONTACT_EMAIL,
   telephone: CONTACT_PHONE_DISPLAY,
-  makesOffer: [
-    "Web Development",
-    "Mobile App Development",
-    "Backend Engineering",
-    "AI & Automation",
-    "E-commerce Development",
-    "Product Maintenance",
-  ],
-  contactPoint: {
-    "@type": "ContactPoint",
-    email: CONTACT_EMAIL,
-    telephone: CONTACT_PHONE_DISPLAY,
-    contactType: "sales",
+  priceRange: "₹15,000+",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: SITE_CITY,
+    addressRegion: "Andhra Pradesh",
+    addressCountry: "IN",
   },
+  areaServed: { "@type": "City", name: SITE_CITY },
+  founder: [
+    { "@type": "Person", name: "Yerni Teja" },
+    { "@type": "Person", name: "Naveen" },
+  ],
 };
 
 export default function RootLayout({
@@ -123,8 +118,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`h-full ${syne.variable} ${grotesk.variable}`}>
       <head>
-        <link rel="preconnect" href="https://images.unsplash.com" />
-        <script
+                <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD) }}
         />
