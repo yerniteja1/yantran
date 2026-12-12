@@ -388,7 +388,7 @@ export default function Home() {
               <div className="flex flex-col items-center gap-8 rounded-3xl border border-stone-200/90 bg-white p-8 text-center shadow-[0_8px_32px_rgba(15,27,51,0.05)] md:flex-row md:p-12 md:text-left">
                 <Tilt className="shrink-0" max={18}>
                   <div className="rounded-2xl bg-[#F5F2EC] p-4">
-                    <Image src="/android-chrome-512x512.png" alt="Yantran logo" width={160} height={160} className="h-32 w-32 md:h-40 md:w-40" />
+                    <Image src="/logo.svg" alt="Yantran logo" width={160} height={160} className="h-32 w-32 md:h-40 md:w-40" />
                   </div>
                 </Tilt>
                 <div>
@@ -446,7 +446,7 @@ export default function Home() {
       <footer className="relative z-10 mt-auto w-full border-t border-stone-200/90 bg-[#F5F2EC] py-12">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-5 text-center md:flex-row md:px-14 md:text-left">
           <div className="flex items-center gap-3">
-              <Image src="/android-chrome-192x192.png" alt="" width={64} height={64} className="h-16 w-16 shrink-0" />
+              <Image src="/logo.svg" alt="" width={64} height={64} className="h-16 w-16 shrink-0" />
             <div className="flex flex-col gap-1">
               <span className="font-display text-[20px] font-bold uppercase tracking-wider text-[#0F1B33]">Yantran</span>
               <span className="text-[11px] font-semibold uppercase tracking-widest text-stone-500">Digital Product Studio</span>

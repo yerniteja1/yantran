@@ -40,7 +40,7 @@ export default function HeroMark() {
                   filter: back ? `brightness(${0.78 - back * 0.03})` : undefined,
                 }}
               >
-                <Image src="/android-chrome-512x512.png" alt="" fill priority sizes="(min-width: 768px) 176px, 128px" className="object-contain" />
+                <Image src="/logo.svg" alt="" fill priority sizes="(min-width: 768px) 176px, 128px" className="object-contain" />
               </div>
             );
           })}

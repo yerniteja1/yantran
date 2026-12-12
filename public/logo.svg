@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="39 42 440 440" width="440" height="440"><defs>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12cdf7"/><stop offset="1" stop-color="#0564bd"/></linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b95a3"/><stop offset="1" stop-color="#4a5565"/></linearGradient>
+<linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#445062"/><stop offset="1" stop-color="#18202e"/></linearGradient>
+</defs>
+<polygon fill="url(#l)" points="108,156 259,247 259,478 215,432 215,297 108,232"/>
+<polygon fill="url(#d)" points="259,247 410,156 410,232 301,298 301,432 259,478"/>
+<polygon fill="url(#l)" points="108,278 175,319 175,394 108,353"/>
+<polygon fill="url(#d)" points="410,278 343,319 343,394 410,353"/><polygon fill="url(#b)" points="259.0,208.1 141.2,134.0 171.8,114.7 299.0,123.6 228.4,79.2 259.0,59.9 376.8,134.0 346.2,153.3 219.0,144.4 289.6,188.8"/></svg>

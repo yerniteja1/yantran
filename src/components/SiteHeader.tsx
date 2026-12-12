@@ -61,7 +61,7 @@ export default function SiteHeader() {
       >
         <div className={`mx-auto flex max-w-7xl items-center justify-between px-5 transition-[height] duration-300 md:px-14 ${scrolled ? "h-16" : "h-20"}`}>
           <a href="#" className="group flex items-center gap-2.5" onClick={() => setMenuOpen(false)}>
-            <Image src="/android-chrome-192x192.png" alt="" width={44} height={44} priority className="h-11 w-11 transition-transform duration-500 group-hover:scale-110" />
+            <Image src="/logo.svg" alt="" width={44} height={44} priority className="h-11 w-11 transition-transform duration-500 group-hover:scale-110" />
             <span className="flex flex-col leading-none">
               <span className="font-display text-[22px] font-bold tracking-tight text-[#0F1B33]">Yantran</span>
               <span className="mt-1 hidden text-[9px] font-semibold uppercase tracking-[0.18em] text-stone-500 sm:block">Build · Learn · Rise</span>
