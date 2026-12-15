@@ -7,6 +7,7 @@ import { CONTACT_EMAIL } from "@/lib/site";
 
 const PROJECT_TYPES = [
   ...CATEGORIES.map((c) => c.label),
+  "Factory / Manufacturing",
   "Other business",
 ];
 
@@ -37,6 +38,7 @@ export function CopyEmailButton() {
 
 export default function InquiryForm() {
   const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [type, setType] = useState(PROJECT_TYPES[0]);
   const [message, setMessage] = useState("");
@@ -45,9 +47,9 @@ export default function InquiryForm() {
   const [sent, setSent] = useState<null | "direct" | "email-app">(null);
 
   const openEmailApp = () => {
-    const subject = encodeURIComponent(`Website enquiry from ${name.trim()} — ${type}`);
+    const subject = encodeURIComponent(`Enquiry from ${name.trim()} — ${type}`);
     const body = encodeURIComponent(
-      `Name: ${name.trim()}\nEmail: ${email.trim()}\nProject type: ${type}\n\n${message.trim()}`
+      `Name: ${name.trim()}\nPhone: ${phone.trim()}\nEmail: ${email.trim() || "not given"}\nProject type: ${type}\n\n${message.trim()}`
     );
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
   };
@@ -56,8 +58,11 @@ export default function InquiryForm() {
     e.preventDefault();
     const errs: Record<string, string> = {};
     if (name.trim().length < 2) errs.name = "Please tell us your name.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
-      errs.email = "Please enter a valid email address.";
+    // 10 digits, or up to 15 with a country code; spaces, dashes and brackets are fine.
+    if (!/^\+?[\d\s()-]+$/.test(phone.trim()) || !/^\d{10,15}$/.test(phone.replace(/\D/g, "")))
+      errs.phone = "Please enter a phone number we can call, with at least 10 digits.";
+    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+      errs.email = "This email doesn't look right. Fix it or leave it blank.";
     if (message.trim().length < 10)
       errs.message = "A sentence or two about your project helps us prepare.";
     setErrors(errs);
@@ -71,10 +76,11 @@ export default function InquiryForm() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           name: name.trim(),
-          email: email.trim(),
+          phone: phone.trim(),
+          ...(email.trim() && { email: email.trim() }),
           "project type": type,
           message: message.trim(),
-          _subject: `Website enquiry from ${name.trim()} — ${type}`,
+          _subject: `Enquiry from ${name.trim()} — ${type}`,
           _template: "table",
         }),
       });
@@ -102,8 +108,8 @@ export default function InquiryForm() {
         <p className="mx-auto mb-4 max-w-md text-[14px] text-[#45506A]">
           {sent === "direct" ? (
             <>
-              We&apos;ll reply to <span className="font-medium text-[#0F1B33]">{email.trim()}</span> within
-              24 hours. Prefer to write directly? Use{" "}
+              We&apos;ll call or message <span className="font-medium text-[#0F1B33]">{phone.trim()}</span> within
+              a day. Prefer to write directly? Use{" "}
               <span className="font-medium text-[#0F1B33]">{CONTACT_EMAIL}</span>.
             </>
           ) : (
@@ -144,8 +150,24 @@ export default function InquiryForm() {
         {errors.name && <p className="mt-1 text-[13px] text-red-700">{errors.name}</p>}
       </div>
       <div>
+        <label htmlFor="inq-phone" className={labelCls}>
+          Phone or WhatsApp
+        </label>
+        <input
+          id="inq-phone"
+          type="tel"
+          inputMode="tel"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          placeholder="+91 98765 43210"
+          autoComplete="tel"
+          className={inputCls}
+        />
+        {errors.phone && <p className="mt-1 text-[13px] text-red-700">{errors.phone}</p>}
+      </div>
+      <div>
         <label htmlFor="inq-email" className={labelCls}>
-          Email
+          Email (optional)
         </label>
         <input
           id="inq-email"
@@ -158,7 +180,7 @@ export default function InquiryForm() {
         />
         {errors.email && <p className="mt-1 text-[13px] text-red-700">{errors.email}</p>}
       </div>
-      <div className="sm:col-span-2">
+      <div>
         <label htmlFor="inq-type" className={labelCls}>
           Business type
         </label>
@@ -176,7 +198,7 @@ export default function InquiryForm() {
           id="inq-message"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Business name, area, and what you want on the website"
+          placeholder="Business name, area, and what you need help with"
           rows={4}
           className={`${inputCls} resize-y`}
         />

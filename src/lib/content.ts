@@ -201,6 +201,30 @@ export const FEATURES = [
   },
 ] as const;
 
+/** Problems we can take on for a factory. One per pilot. */
+export const FACTORY_PROBLEMS = [
+  {
+    icon: "layers",
+    question: "What did we make today, and how much was rejected?",
+    answer: "Each shift enters output and rejections on a phone.",
+  },
+  {
+    icon: "wrench",
+    question: "Why did the machine stop?",
+    answer: "Breakdowns are logged with the reason and the time lost.",
+  },
+  {
+    icon: "search",
+    question: "Where is this customer's order?",
+    answer: "Every job shows its stage, from material to dispatch.",
+  },
+  {
+    icon: "cart",
+    question: "Why are we short of material again?",
+    answer: "Receipts and issues are recorded as they happen.",
+  },
+] as const;
+
 export type Package = {
   name: string;
   from: string;

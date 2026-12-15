@@ -7,7 +7,7 @@ export const SITE_DESCRIPTOR = "Websites for Local Businesses";
 export const SITE_CITY = "Visakhapatnam";
 export const SITE_TAGLINE = "BUILD. LEARN. RISE.";
 export const SITE_DESCRIPTION =
-  "Yantran builds websites for local businesses in Visakhapatnam: restaurants, schools, clinics, gyms, salons, hotels and more, with WhatsApp booking, Google Maps and easy updates. Try a live demo for your business.";
+  "Yantran builds websites for local businesses in Visakhapatnam: restaurants, schools, clinics, gyms, salons, hotels and more, with WhatsApp booking, Google Maps and easy updates. We also build simple daily-tracking systems for factories.";
 
 export const CONTACT_EMAIL = "yerniteja1@gmail.com";
 export const CONTACT_PHONE_DISPLAY = "+91 79811 54679";
@@ -23,6 +23,7 @@ export function whatsappLink(text = "Hi Yantran, I'd like a website for my busin
 export const NAV = [
   { label: "Demos", href: "#demos" },
   { label: "What you get", href: "#features" },
+  { label: "Factories", href: "#factories" },
   { label: "Packages", href: "#packages" },
   { label: "How it works", href: "#process" },
   { label: "About", href: "#about" },

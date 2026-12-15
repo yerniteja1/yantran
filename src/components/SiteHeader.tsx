@@ -68,7 +68,7 @@ export default function SiteHeader() {
               <span className="mt-1 hidden text-[9px] font-semibold uppercase tracking-[0.18em] text-stone-500 sm:block">Websites · Vizag</span>
             </span>
           </a>
-          <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-8" aria-label="Primary">
             {NAV.map((l) => (
               <a
                 key={l.label}

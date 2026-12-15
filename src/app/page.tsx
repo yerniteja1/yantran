@@ -7,7 +7,7 @@ import MotionToggle from "@/components/MotionToggle";
 import SiteHeader from "@/components/SiteHeader";
 import { WhatsAppButton, WhatsAppFab } from "@/components/WhatsApp";
 import { Reveal } from "@/components/Reveal";
-import { FAQ, FEATURES, MAINTENANCE, PACKAGES, STEPS } from "@/lib/content";
+import { FACTORY_PROBLEMS, FAQ, FEATURES, MAINTENANCE, PACKAGES, STEPS } from "@/lib/content";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
@@ -102,12 +102,46 @@ export default function Home() {
           </div>
         </section>
 
+        {/* FACTORIES */}
+        <section id="factories" className="scroll-mt-24 border-b border-stone-200/80 bg-[#FBF9F6] py-20">
+          <div className="mx-auto grid max-w-7xl gap-10 px-5 md:px-14 lg:grid-cols-[1fr_1.35fr] lg:items-center">
+            <Reveal>
+              <span className={eyebrow}>For factories</span>
+              <h2 className={h2}>See your factory&rsquo;s day on your phone.</h2>
+              <p className="mt-3 text-[16px] leading-7 text-[#45506A]">
+                Keep Tally and your registers. We replace one daily headache with a simple phone screen your staff can fill in, and send you a report every evening.
+              </p>
+              <p className="mt-3 text-[16px] leading-7 text-[#45506A]">
+                We start with a 30-day pilot in one department. We visit first, see how you work, and quote before anything begins.
+              </p>
+              <div className="mt-7">
+                <WhatsAppButton
+                  text="Hi Yantran, I run a factory and would like to talk about tracking our daily work."
+                  label="Ask for a factory visit"
+                />
+              </div>
+            </Reveal>
+            <div>
+              <p className="mb-4 text-[14px] font-semibold text-[#45506A]">Which of these do you ask most often?</p>
+              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {FACTORY_PROBLEMS.map((p) => (
+                  <li key={p.question} className="rounded-2xl border border-stone-200/80 bg-white p-6">
+                    <Icon name={p.icon as IconName} className="text-[24px] text-[#0564bd]" />
+                    <h3 className="font-display mt-4 text-[18px] font-bold leading-6">{p.question}</h3>
+                    <p className="mt-2 text-[14px] leading-6 text-[#45506A]">{p.answer}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
         {/* PACKAGES */}
         <section id="packages" className="mx-auto w-full max-w-7xl scroll-mt-24 px-5 py-20 md:px-14">
           <Reveal className="mx-auto mb-12 max-w-2xl text-center">
             <span className={eyebrow}>Packages</span>
             <h2 className={h2}>Clear prices. No surprises.</h2>
-            <p className="mt-3 text-[16px] leading-7 text-[#45506A]">One-time price for the website. The final quote depends on pages and features, and you get it before we start.</p>
+            <p className="mt-3 text-[16px] leading-7 text-[#45506A]">One-time price for a website. The final quote depends on pages and features, and you get it before we start.</p>
           </Reveal>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {PACKAGES.map((p, i) => (
@@ -249,7 +283,7 @@ export default function Home() {
               </div>
               <details className="relative mx-auto mt-10 max-w-2xl rounded-2xl bg-white p-2 text-left text-[#0F1B33]">
                 <summary className="cursor-pointer list-none px-4 py-3 text-center text-[14px] font-semibold text-[#45506A] hover:text-[#0F1B33]">
-                  Prefer email? Fill in a short form
+                  Prefer a callback? Fill in a short form
                 </summary>
                 <div className="px-2 pb-2 pt-4">
                   <InquiryForm />
@@ -266,7 +300,7 @@ export default function Home() {
             <Image src="/logo.svg" alt="" width={56} height={56} className="h-14 w-14 shrink-0" />
             <div className="flex flex-col gap-0.5">
               <span className="font-display text-[20px] font-bold">Yantran</span>
-              <span className="text-[12px] text-stone-500">Websites for local businesses · {SITE_CITY}</span>
+              <span className="text-[12px] text-stone-500">Websites and factory systems · {SITE_CITY}</span>
               <span className="text-[11px] font-semibold uppercase tracking-widest text-stone-400">{SITE_TAGLINE}</span>
             </div>
           </div>
