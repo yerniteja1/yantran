@@ -10,10 +10,11 @@ const SLIDES = HERO_DEMOS.map((n) => DEMOS.find((d) => d.name === n)!);
 
 /** What lands in the owner's WhatsApp from each demo (illustrative). */
 const BOOKINGS: Record<string, string> = {
+  "PLOT TO HOME": "Site visit · 1,800 sq ft, Premium",
+  AUREL: "Interest registered · Black finish",
   KORA: "Table for 4 · Sat, 8:00 PM",
   GLOW: "Haircut + spa · Sun, 11:30 AM",
   SUVIDYA: "Campus visit · Mon, 10:00 AM",
-  FORGE: "Free trial class · Tue, 6:30 AM",
 };
 
 /**
@@ -109,7 +110,7 @@ export default function HeroPreview() {
           </div>
         </div>
       </div>
-      <div className="mt-12 flex items-center justify-center gap-2" role="tablist" aria-label="Demo previews">
+      <div className="mt-12 flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Demo previews">
         {SLIDES.map((d, n) => (
           <button
             key={d.name}
@@ -117,7 +118,7 @@ export default function HeroPreview() {
             aria-selected={n === i}
             aria-label={`Show ${d.kind} demo`}
             onClick={() => setI(n)}
-            className={`rounded-full px-3 py-1 text-[12px] font-semibold transition-colors ${
+            className={`whitespace-nowrap rounded-full px-3 py-1 text-[12px] font-semibold transition-colors ${
               n === i ? "bg-white text-[#0F1B33]" : "bg-white/10 text-white/70 hover:bg-white/20"
             }`}
           >

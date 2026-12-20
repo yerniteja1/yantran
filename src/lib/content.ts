@@ -1,6 +1,9 @@
 // Page content: business types, demos, packages, steps and FAQ.
 
 export const CATEGORIES = [
+  { key: "construction", label: "Builder & Construction" },
+  { key: "product", label: "Product & Manufacturing" },
+  { key: "sales", label: "Sales Team" },
   { key: "food", label: "Restaurant" },
   { key: "education", label: "School & Coaching" },
   { key: "health", label: "Clinic & Lab" },
@@ -29,6 +32,33 @@ export type Demo = {
 
 // Concept demos, not client work: each links to its live site.
 export const DEMOS: Demo[] = [
+  {
+    name: "PLOT TO HOME",
+    kind: "Construction Company",
+    category: "construction",
+    what: "Scroll to build a house in 3D, from empty plot to lights on. Then lift the roof and look inside.",
+    features: ["3D house", "Cost estimate", "Site visit on WhatsApp"],
+    img: "/images/work/plot-to-home.jpg",
+    href: "https://yantran-plot-to-home.vercel.app",
+  },
+  {
+    name: "AUREL",
+    kind: "Product Brand",
+    category: "product",
+    what: "A watch that opens up in 3D as you scroll, part by part. The same idea works for machines and products.",
+    features: ["3D product view", "Parts explained", "Choose a finish"],
+    img: "/images/work/aurel.jpg",
+    href: "https://aurel-three-sage.vercel.app",
+  },
+  {
+    name: "YANTRAN CRM",
+    kind: "Sales Team",
+    category: "sales",
+    what: "Leads, follow-ups and quotations in one place, with an AI assistant that tells you who to call today.",
+    features: ["Lead pipeline", "Follow-up list", "AI assistant"],
+    img: "/images/work/yantran-crm.jpg",
+    href: "https://yantran-demo2-crm.vercel.app",
+  },
   {
     name: "KORA",
     kind: "Restaurant",
@@ -176,7 +206,7 @@ export const DEMOS: Demo[] = [
 ];
 
 /** The demos the hero preview rotates through. */
-export const HERO_DEMOS = ["KORA", "GLOW", "SUVIDYA", "FORGE"];
+export const HERO_DEMOS = ["PLOT TO HOME", "AUREL", "KORA", "GLOW", "SUVIDYA"];
 
 export const FEATURES = [
   {

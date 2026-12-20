@@ -7,7 +7,7 @@ import MotionToggle from "@/components/MotionToggle";
 import SiteHeader from "@/components/SiteHeader";
 import { WhatsAppButton, WhatsAppFab } from "@/components/WhatsApp";
 import { Reveal } from "@/components/Reveal";
-import { FACTORY_PROBLEMS, FAQ, FEATURES, MAINTENANCE, PACKAGES, STEPS } from "@/lib/content";
+import { DEMOS, FACTORY_PROBLEMS, FAQ, FEATURES, MAINTENANCE, PACKAGES, STEPS } from "@/lib/content";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
@@ -62,7 +62,7 @@ export default function Home() {
                 <WhatsAppButton />
               </div>
               <ul style={{ animationDelay: "0.45s" }} className="hero-in mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[14px] text-white/70 lg:justify-start">
-                {["Websites from ₹15,000", "16 live demos", "Reply within a day"].map((t) => (
+                {["Websites from ₹15,000", `${DEMOS.length} live demos`, "Reply within a day"].map((t) => (
                   <li key={t} className="flex items-center gap-2">
                     <Icon name="check-circle" className="text-[16px] text-[#12cdf7]" />
                     {t}
