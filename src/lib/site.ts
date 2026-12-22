@@ -15,16 +15,10 @@ export const CONTACT_EMAIL = "yantran.online@gmail.com";
  * address to be activated first, so switch this only after activating it.
  */
 export const INQUIRY_EMAIL = "yerniteja1@gmail.com";
-/** Every number listed in the footer. */
-export const CONTACT_PHONES = [
-  { display: "+91 77990 03351", href: "tel:+917799003351" },
-  { display: "+91 79811 54679", href: "tel:+917981154679" },
-];
-/** The number behind the main "Call" button. */
-export const CONTACT_PHONE_DISPLAY = "+91 79811 54679";
-export const CONTACT_PHONE_HREF = "tel:+917981154679";
+export const CONTACT_PHONE_DISPLAY = "+91 77990 03351";
+export const CONTACT_PHONE_HREF = "tel:+917799003351";
 /** WhatsApp number in international format, digits only. */
-export const WHATSAPP_NUMBER = "917981154679";
+export const WHATSAPP_NUMBER = "917799003351";
 
 /** A wa.me link that opens WhatsApp with the message already typed. */
 export function whatsappLink(text = "Hi Yantran, I'd like a website for my business.") {

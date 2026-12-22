@@ -12,7 +12,6 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
   CONTACT_PHONE_HREF,
-  CONTACT_PHONES,
   PORTFOLIO_URL,
   SITE_CITY,
   SITE_TAGLINE,
@@ -307,9 +306,7 @@ export default function Home() {
           </div>
           <div className="flex flex-col items-center gap-1 text-[13px] text-[#45506A] md:items-end">
             <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-[#0F1B33] hover:underline">{CONTACT_EMAIL}</a>
-            {CONTACT_PHONES.map((p) => (
-              <a key={p.href} href={p.href} className="hover:text-[#0F1B33] hover:underline">{p.display}</a>
-            ))}
+            <a href={CONTACT_PHONE_HREF} className="hover:text-[#0F1B33] hover:underline">{CONTACT_PHONE_DISPLAY}</a>
             <span className="mt-2 text-stone-500">© 2026 Yantran</span>
           </div>
         </div>
