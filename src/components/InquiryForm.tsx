@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Icon from "@/components/Icon";
 import { CATEGORIES } from "@/lib/content";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, INQUIRY_EMAIL } from "@/lib/site";
 
 const PROJECT_TYPES = [
   ...CATEGORIES.map((c) => c.label),
@@ -71,7 +71,7 @@ export default function InquiryForm() {
     // Try delivering directly to the Yantran inbox first (no backend needed).
     setSending(true);
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+      const res = await fetch(`https://formsubmit.co/ajax/${INQUIRY_EMAIL}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({

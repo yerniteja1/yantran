@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Syne, Space_Grotesk } from "next/font/google";
 import {
   CONTACT_EMAIL,
-  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONES,
   SITE_CITY,
   SITE_DESCRIPTION,
   SITE_DESCRIPTOR,
@@ -95,7 +95,7 @@ const ORG_JSON_LD = {
   logo: `${SITE_URL}/android-chrome-512x512.png`,
   image: `${SITE_URL}/android-chrome-512x512.png`,
   email: CONTACT_EMAIL,
-  telephone: CONTACT_PHONE_DISPLAY,
+  telephone: CONTACT_PHONES.map((p) => p.display),
   priceRange: "₹15,000+",
   address: {
     "@type": "PostalAddress",

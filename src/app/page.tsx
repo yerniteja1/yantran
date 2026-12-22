@@ -12,6 +12,7 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
   CONTACT_PHONE_HREF,
+  CONTACT_PHONES,
   PORTFOLIO_URL,
   SITE_CITY,
   SITE_TAGLINE,
@@ -232,9 +233,9 @@ export default function Home() {
               <Image src="/logo.svg" alt="Yantran logo" width={160} height={160} className="h-32 w-32 shrink-0 md:h-40 md:w-40" />
               <div>
                 <span className={eyebrow}>About us</span>
-                <h2 className="font-display mt-2 text-[28px] font-bold leading-9">Yerni Teja and Naveen, here in {SITE_CITY}.</h2>
+                <h2 className="font-display mt-2 text-[28px] font-bold leading-9">Two like-minded people, building new ideas together.</h2>
                 <p className="mt-3 text-[16px] leading-7 text-[#45506A]">
-                  Yantran is two people who build every site ourselves. You talk directly to the people building your website, on WhatsApp or in person, from the first message to long after launch.
+                  We&rsquo;re Yerni Teja and Naveen from {SITE_CITY}. We started Yantran to turn innovative ideas into simple, useful tools for local businesses and factories. We build everything ourselves, so you always talk directly to the people doing the work.
                 </p>
                 <a href={PORTFOLIO_URL} className="group mt-4 inline-flex items-center gap-2 text-[14px] font-semibold text-[#0564bd]">
                   <span>See Yerni Teja&rsquo;s portfolio</span>
@@ -306,7 +307,9 @@ export default function Home() {
           </div>
           <div className="flex flex-col items-center gap-1 text-[13px] text-[#45506A] md:items-end">
             <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-[#0F1B33] hover:underline">{CONTACT_EMAIL}</a>
-            <a href={CONTACT_PHONE_HREF} className="hover:text-[#0F1B33] hover:underline">{CONTACT_PHONE_DISPLAY}</a>
+            {CONTACT_PHONES.map((p) => (
+              <a key={p.href} href={p.href} className="hover:text-[#0F1B33] hover:underline">{p.display}</a>
+            ))}
             <span className="mt-2 text-stone-500">© 2026 Yantran</span>
           </div>
         </div>
