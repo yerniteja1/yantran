@@ -5,16 +5,11 @@ export const SITE_NAME = "Yantran";
 export const PORTFOLIO_URL = "https://teja.yerni.online";
 export const SITE_DESCRIPTOR = "Websites for Local Businesses";
 export const SITE_CITY = "Visakhapatnam";
-export const SITE_TAGLINE = "BUILD. LEARN. RISE.";
+export const SITE_TAGLINE = "BUILD. LEARN. AUTOMATE.";
 export const SITE_DESCRIPTION =
   "Yantran builds websites for local businesses in Visakhapatnam: restaurants, schools, clinics, gyms, salons, hotels and more, with WhatsApp booking, Google Maps and easy updates. We also build simple daily-tracking systems for factories.";
 
 export const CONTACT_EMAIL = "yantran.online@gmail.com";
-/**
- * Inbox the enquiry form delivers to through FormSubmit. FormSubmit needs a new
- * address to be activated first, so switch this only after activating it.
- */
-export const INQUIRY_EMAIL = "yerniteja1@gmail.com";
 export const CONTACT_PHONE_DISPLAY = "+91 77990 03351";
 export const CONTACT_PHONE_HREF = "tel:+917799003351";
 /** WhatsApp number in international format, digits only. */

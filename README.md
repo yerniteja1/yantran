@@ -3,7 +3,7 @@
 This is the official website for **Yantran**, a digital product studio building websites, mobile apps, backend systems, e-commerce platforms, and AI-powered products.
 
 **Domain:** https://yantran.online
-**Tagline:** BUILD. LEARN. RISE.
+**Tagline:** BUILD. LEARN. AUTOMATE.
 
 ## Getting Started
 
